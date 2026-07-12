@@ -22,7 +22,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "OLED.h"
-
+#include "Key.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -110,10 +110,13 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-    OLED_Clear();
-    OLED_ShowString(0, 0, "Hello World!",OLED_8X16);
-    OLED_Update();
+
     /* USER CODE BEGIN 3 */
+    key_task();    
+    OLED_Clear();
+    OLED_ShowString(0, 0, "cnt:", OLED_8X16);
+    OLED_ShowSignedNum(32, 0, cnt, 6, OLED_8X16);
+    OLED_Update();
   }
   /* USER CODE END 3 */
 }
@@ -323,8 +326,8 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
-  /*Configure GPIO pins : KEY_ENC_Pin KEY_Pin */
-  GPIO_InitStruct.Pin = KEY_ENC_Pin|KEY_Pin;
+  /*Configure GPIO pins : KEY2_Pin KEY1_Pin */
+  GPIO_InitStruct.Pin = KEY2_Pin|KEY1_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);

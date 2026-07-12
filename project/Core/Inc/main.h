@@ -57,10 +57,10 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define KEY_ENC_Pin GPIO_PIN_0
-#define KEY_ENC_GPIO_Port GPIOB
-#define KEY_Pin GPIO_PIN_1
-#define KEY_GPIO_Port GPIOB
+#define KEY2_Pin GPIO_PIN_0
+#define KEY2_GPIO_Port GPIOB
+#define KEY1_Pin GPIO_PIN_1
+#define KEY1_GPIO_Port GPIOB
 #define OLED_SCL_Pin GPIO_PIN_6
 #define OLED_SCL_GPIO_Port GPIOB
 #define OLED_SDA_Pin GPIO_PIN_7
