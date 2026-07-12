@@ -22,6 +22,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "OLED.h"
+#include "Encoder.h"
 #include "Key.h"
 /* USER CODE END Includes */
 
@@ -101,6 +102,7 @@ int main(void)
   MX_USART2_UART_Init();
   MX_I2C1_Init();
   /* USER CODE BEGIN 2 */
+  Encoder_Init();
   OLED_Init();
 
   /* USER CODE END 2 */
@@ -112,10 +114,11 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    key_task();    
+    key_task();
+    Encoder_GetDiff();
     OLED_Clear();
-    OLED_ShowString(0, 0, "cnt:", OLED_8X16);
-    OLED_ShowSignedNum(32, 0, cnt, 6, OLED_8X16);
+    OLED_ShowString(0, 0, "enc:", OLED_8X16);
+    OLED_ShowSignedNum(32, 0, enc_diff, 6, OLED_8X16);
     OLED_Update();
   }
   /* USER CODE END 3 */
