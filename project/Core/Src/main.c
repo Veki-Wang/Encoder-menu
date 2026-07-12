@@ -24,6 +24,7 @@
 #include "OLED.h"
 #include "Encoder.h"
 #include "Key.h"
+#include "menu.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -104,6 +105,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
   Encoder_Init();
   OLED_Init();
+  Menu_Init();
 
   /* USER CODE END 2 */
 
@@ -116,10 +118,7 @@ int main(void)
     /* USER CODE BEGIN 3 */
     key_task();
     Encoder_GetDiff();
-    OLED_Clear();
-    OLED_ShowString(0, 0, "enc:", OLED_8X16);
-    OLED_ShowSignedNum(32, 0, enc_diff, 6, OLED_8X16);
-    OLED_Update();
+    Menu_Task();
   }
   /* USER CODE END 3 */
 }

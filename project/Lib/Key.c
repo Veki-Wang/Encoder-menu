@@ -48,17 +48,7 @@ void Key_LoopDetect(void)
     last = now;
 }
 
-int16_t cnt = 0;
 void key_task(void)
 {
     Key_LoopDetect();
-    unsigned char keyValue = Key_GetCode();
-    if (keyValue == 1)
-    {
-      cnt++;
-    }
-    else if (keyValue == 2)
-    {
-      cnt--;
-    }
 }
