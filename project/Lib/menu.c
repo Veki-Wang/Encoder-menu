@@ -21,7 +21,6 @@ typedef enum
 
 /* OLED 每屏可显示的行数 (8x16 字体, 128x64 屏幕 → 最多4行) */
 #define OLED_LINES_L2   4U   /* Level 2: 4 行参数 */
-#define OLED_LINES_L3   3U   /* Level 3: 3 行参数 + 1 行 I/F 指示 */
 
 /* ===================== 全局变量 (供通讯模块使用) ===================== */
 
@@ -44,7 +43,7 @@ static uint8_t  editIndex   = 0;    /* Level3 正在编辑的参数索引 */
 static uint8_t  pidEditPart = 0;    /* 0 = 整数位编辑, 1 = 小数位编辑 */
 static uint8_t  scrollOffset = 0;   /* 当前屏顶行的全局索引 */
 
-/* Vision 参数 (保持不变) */
+/* Vision 参数 */
 static int16_t visionRgb[3] = {0, 0, 0};
 
 /* 编码器 */
@@ -68,7 +67,7 @@ static uint8_t Menu_GetVisibleLines(void)
     if (menuLevel == MENU_LEVEL_2)
         return OLED_LINES_L2;        /* 4 */
     else
-        return OLED_LINES_L3;        /* 3 (Level3 底部留给 I/F) */
+        return OLED_LINES_L2;        /* 3 (Level3 底部留给 I/F) */
 }
 
 /* 300ms 闪烁判断 */
@@ -335,7 +334,7 @@ static void Menu_ShowLevel3(void)
     if (menuPage == MENU_PAGE_GIMBAL)
     {
         /* Gimbal: 滚动显示, 3 行参数 + 1 行 I/F 指示 */
-        uint8_t visibleLines = OLED_LINES_L3;
+        uint8_t visibleLines = OLED_LINES_L2;
         for (uint8_t i = 0; i < visibleLines; i++)
         {
             uint8_t idx = scrollOffset + i;
