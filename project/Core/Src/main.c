@@ -25,6 +25,7 @@
 #include "Encoder.h"
 #include "Key.h"
 #include "menu.h"
+#include "gimbal_comm.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -106,6 +107,7 @@ int main(void)
   Encoder_Init();
   OLED_Init();
   Menu_Init();
+  GimbalComm_Init();
 
   /* USER CODE END 2 */
 
@@ -119,6 +121,11 @@ int main(void)
     key_task();
     Encoder_GetDiff();
     Menu_Task();
+    /* 检查是否收到云台发来的参数同步帧 */
+    if (gimbal_recv_flag)
+    {
+        GimbalComm_ApplyRecvData();
+    }
   }
   /* USER CODE END 3 */
 }
