@@ -6,19 +6,19 @@
 
 /* ===================== 帧格式定义 ===================== */
 
-/* 参数数量: 与 menu.h 中的 GIMBAL_PARAM_COUNT 一致 */
-#define GIMBAL_FLOAT_COUNT  GIMBAL_PARAM_COUNT   /* 9 个 float */
-#define GIMBAL_DATA_BYTES   (GIMBAL_FLOAT_COUNT * 4U)  /* 36 字节 */
+/* 参数数量: 与 menu.h 中的 GIMBAL_PARAM_COUNT 一致 (12) */
+#define GIMBAL_FLOAT_COUNT  GIMBAL_PARAM_COUNT        /* 12 个 float */
+#define GIMBAL_DATA_BYTES   (GIMBAL_FLOAT_COUNT * 4U)  /* 48 字节 */
 
-/* 菜单 → 云台: D8 + 36字节(9个float) + 8D = 38字节 */
+/* 菜单 → 云台: D8 + 48字节(12个float) + 8D = 50字节 */
 #define GIMBAL_SEND_HEAD    0xD8
 #define GIMBAL_SEND_TAIL    0x8D
-#define GIMBAL_SEND_SIZE    (1U + GIMBAL_DATA_BYTES + 1U)  /* 38 */
+#define GIMBAL_SEND_SIZE    (1U + GIMBAL_DATA_BYTES + 1U)  /* 50 */
 
-/* 云台 → 菜单: E9 + 36字节(9个float) + 9E = 38字节 */
+/* 云台 → 菜单: E9 + 48字节(12个float) + 9E = 50字节 */
 #define GIMBAL_RECV_HEAD    0xE9
 #define GIMBAL_RECV_TAIL    0x9E
-#define GIMBAL_RECV_SIZE    (1U + GIMBAL_DATA_BYTES + 1U)  /* 38 */
+#define GIMBAL_RECV_SIZE    (1U + GIMBAL_DATA_BYTES + 1U)  /* 50 */
 
 /* 接收超时时间 (ms), 超过此时间未收到下一字节则丢弃半截包 */
 #define GIMBAL_RX_TIMEOUT   50U

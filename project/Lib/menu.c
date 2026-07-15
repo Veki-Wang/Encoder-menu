@@ -24,9 +24,10 @@ typedef enum
 
 /* ===================== 全局变量 (供通讯模块使用) ===================== */
 
-/* Gimbal 参数名称: P, I, D, K0 ~ K5 */
+/* Gimbal 参数名称: Px,Ix,Dx, Py,Iy,Dy, K0~K5 (12个) */
 const char* gimbalParamNames[GIMBAL_PARAM_COUNT] = {
-    "P:",  "I:",  "D:",
+    "Px:", "Ix:", "Dx:",
+    "Py:", "Iy:", "Dy:",
     "K0:", "K1:", "K2:",
     "K3:", "K4:", "K5:"
 };
@@ -221,9 +222,10 @@ void Menu_Task(void)
         if (menuPage == MENU_PAGE_GIMBAL)
         {
             /* --- Gimbal 编辑 --- */
-            if (key == 2)       /* KEY2: 切换整数 / 小数编辑 */
+            if (key == 2)       /* KEY2: I → L → R → I 循环 */
             {
-                pidEditPart ^= 1;
+                pidEditPart++;
+                if (pidEditPart >= 3) pidEditPart = 0;
             }
             else if (key == 1)  /* KEY1: 返回 Level 2, 并发送数据到云台 */
             {
@@ -235,11 +237,15 @@ void Menu_Task(void)
             {
                 if (pidEditPart == 0)
                 {
-                    gimbalPid[editIndex] += (float)encoderDelta;
+                    gimbalPid[editIndex] += (float)encoderDelta;          /* I: 整数 */
+                }
+                else if (pidEditPart == 1)
+                {
+                    gimbalPid[editIndex] += (float)encoderDelta * 0.01f;  /* L: 前两位小数 */
                 }
                 else
                 {
-                    gimbalPid[editIndex] += (float)encoderDelta * 0.001f;
+                    gimbalPid[editIndex] += (float)encoderDelta * 0.001f; /* R: 第三位小数 */
                 }
                 encoderDelta = 0;
             }
@@ -351,8 +357,12 @@ static void Menu_ShowLevel3(void)
             }
         }
 
-        /* 底部: I/F 编辑模式指示 */
-        OLED_ShowString(104, 48, pidEditPart == 0 ? "I" : "F", OLED_8X16);
+        /* 底部: I/L/R 编辑模式指示 */
+        {
+            const char *modeStr = (pidEditPart == 0) ? "I" :
+                                  (pidEditPart == 1) ? "L" : "R";
+            OLED_ShowString(104, 48, (char*)modeStr, OLED_8X16);
+        }
     }
     else
     {
